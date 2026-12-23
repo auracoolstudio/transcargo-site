@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transcargo Services Limited — Group Rail &amp; EU Border Transhipment</title>
+  <meta name="description" content="Transcargo Services Limited (UK Reg. No. 4983353). UK corporate arm of our industrial logistics group operating the PKCM transhipment terminal in Mukachevo for LPG, petrochemicals, and agricultural commodities." />
+  <style>
+    :root {
+      --brand-blue: #0066b3;
+      --brand-blue-dark: #004c87;
+      --brand-blue-soft: rgba(0, 102, 179, 0.08);
+      --brand-orange: #e05a1b;
+      --brand-orange-soft: rgba(224, 90, 27, 0.1);
+      --ink-900: #132238;
+      --ink-700: #2c3e50;
+      --ink-500: #5a6b7c;
+      --border-light: rgba(0, 102, 179, 0.16);
+      --red-700: #b91c1c;
+      --red-bg: rgba(254, 242, 242, 0.94);
+      --white: #ffffff;
+      --radius: 10px;
+      --shadow-card: 0 12px 32px rgba(19, 34, 56, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink-700);
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      background-color: #eef4f9;
+    }
+
+    /* Artistic Soft-Focus Photo Background across all pages */
+    .artistic-bg {
+      position: fixed;
+      inset: -12px;
+      z-index: -2;
+      background-image: url('lpg-pipelines.jpg');
+      background-size: cover;
+      background-position: center center;
+      filter: blur(4px) saturate(1.15);
+      transform: scale(1.02);
+    }
+
+    /* Light atmospheric veil so the photo remains clearly visible while cards pop */
+    .artistic-veil {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(244, 248, 252, 0.25) 0%,
+        rgba(248, 250, 252, 0.35) 50%,
+        rgba(240, 245, 250, 0.45) 100%
+      );
+    }
+
+    /* Top Corporate Strip in Brand Blue */
+    .top-strip {
+      background: var(--brand-blue);
+      color: var(--white);
+      font-size: 0.8rem;
+      padding: 0.45rem 1.5rem;
+    }
+
+    .top-strip-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .top-strip-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .top-strip a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .top-strip a:hover {
+      text-decoration: underline;
+    }
+
+    .email-img {
+      display: inline-block;
+      vertical-align: middle;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Header & Original Logo.JPG */
+    header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 3px solid var(--brand-orange);
+      box-shadow: 0 4px 18px rgba(0, 102, 179, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      background: var(--white);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .brand img {
+      height: 54px;
+      width: auto;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-700);
+      padding: 0.55rem 1.1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+    }
+
+    .nav-btn.active {
+      background: var(--brand-blue);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(0, 102, 179, 0.25);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(
+        125deg,
+        rgba(0, 102, 179, 0.91) 0%,
+        rgba(0, 76, 135, 0.94) 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--white);
+      padding: 2.8rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1rem;
+      max-width: 620px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #ffd8c2;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.52rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.88rem;
+      gap: 1rem;
+    }
+
+    .hero-stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .hero-stat-label {
+      color: rgba(255, 255, 255, 0.8);
+      white-space: nowrap;
+    }
+
+    .hero-stat-val {
+      font-weight: 600;
+      color: var(--white);
+      text-align: right;
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.3rem 1.5rem 4rem;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid rgba(0, 102, 179, 0.18);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brand-orange);
+      margin-bottom: 0.2rem;
+    }
+
+    .section-header h3 {
+      font-size: 1.65rem;
+      color: var(--brand-blue);
+      font-weight: 700;
+    }
+
+    /* Frosted Glass Cards */
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.75rem;
+    }
+
+    .prose p {
+      margin-bottom: 1.15rem;
+      font-size: 1.02rem;
+      color: var(--ink-700);
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: 1.65rem 0;
+    }
+
+    .pillar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-top: 3px solid var(--brand-orange);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pillar h4 {
+      color: var(--brand-blue);
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .pillar p {
+      font-size: 0.92rem;
+      color: var(--ink-500);
+    }
+
+    /* Fraud Warning Alert */
+    .fraud-alert {
+      background: var(--red-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(254, 202, 202, 0.9);
+      border-left: 5px solid var(--red-700);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.85rem;
+      margin-top: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .fraud-alert-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--red-700);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .fraud-alert p {
+      color: #7f1d1d;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    /* What We Do + Map Split */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: start;
+      margin-bottom: 2rem;
+    }
+
+    .service-list {
+      list-style: none;
+      margin-top: 1.1rem;
+    }
+
+    .service-list li {
+      position: relative;
+      padding-left: 1.65rem;
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .service-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52rem;
+      width: 9px;
+      height: 9px;
+      background: var(--brand-orange);
+      border-radius: 2px;
+    }
+
+    .service-list li strong {
+      color: var(--brand-blue-dark);
+    }
+
+    /* Ukraine Map Card */
+    .map-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 102, 179, 0.22);
+      border-top: 4px solid var(--brand-blue);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .map-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .map-card-header h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+    }
+
+    .status-pill {
+      background: var(--brand-orange-soft);
+      border: 1px solid rgba(224, 90, 27, 0.4);
+      color: var(--brand-orange);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .map-caption {
+      font-size: 0.85rem;
+      color: var(--ink-500);
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .eu-corridors-note {
+      margin-top: 0.65rem;
+      background: var(--brand-blue-soft);
+      border-radius: 6px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.82rem;
+      color: var(--ink-900);
+    }
+
+    /* Terminal Group Box */
+    .terminal-box {
+      background: var(--brand-blue-soft);
+      border: 1px solid rgba(0, 102, 179, 0.2);
+      border-left: 4px solid var(--brand-orange);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.45rem;
+      margin-top: 1.25rem;
+    }
+
+    .terminal-box h5 {
+      font-size: 0.9rem;
+      color: var(--brand-blue);
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .terminal-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .terminal-meta a {
+      color: var(--brand-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .terminal-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Photo Gallery */
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      color: var(--ink-700);
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .filter-btn.active {
+      background: var(--brand-blue);
+      color: var(--white);
+      border-color: var(--brand-blue);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .photo-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(19, 34, 56, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0, 102, 179, 0.14);
+    }
+
+    .photo-card.hidden {
+      display: none;
+    }
+
+    .photo-thumb-wrap {
+      aspect-ratio: 4 / 3;
+      background: #e2e8f0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-card:hover .photo-thumb-wrap img {
+      transform: scale(1.03);
+    }
+
+    .photo-tag {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      background: var(--brand-blue);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.24rem 0.6rem;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .photo-tag.orange {
+      background: var(--brand-orange);
+    }
+
+    .photo-caption {
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      color: var(--ink-700);
+      font-weight: 500;
+    }
+
+    /* Contacts Single Card Container */
+    .contacts-single {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .contact-row {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-500);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-value {
+      font-size: 1.02rem;
+      color: var(--ink-900);
+      font-weight: 600;
+    }
+
+    .contact-value a {
+      color: var(--brand-blue);
+      text-decoration: none;
+    }
+
+    .contact-value a:hover {
+      color: var(--brand-orange);
+      text-decoration: underline;
+    }
+
+    .notice-box {
+      background: var(--brand-orange-soft);
+      border: 1px solid rgba(224, 90, 27, 0.3);
+      border-left: 4px solid var(--brand-orange);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.45rem;
+      margin-top: 1.5rem;
+      font-size: 0.94rem;
+      color: var(--ink-900);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 27, 46, 0.92);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      max-height: 78vh;
+      max-width: 100%;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: #f1f5f9;
+      margin-top: 0.85rem;
+      font-size: 0.95rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -2.5rem;
+      right: 0;
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-size: 1.75rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand-blue-dark);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.85rem;
+      padding: 1.85rem 1.5rem;
+      border-top: 3px solid var(--brand-orange);
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Pulse animation on map marker */
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .pulse-circle {
+      transform-origin: 68px 186px;
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner,
+      .ops-grid,
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h2 {
+        font-size: 1.55rem;
+      }
+
+      .brand img {
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Artistic Soft-Focus Terminal Photo Background -->
+  <div class="artistic-bg" aria-hidden="true"></div>
+  <div class="artistic-veil" aria-hidden="true"></div>
+
+  <!-- Top Corporate Bar -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>Transcargo Services Limited &bull; UK Company Registration No. 4983353</span>
+      <div class="top-strip-right">
+        <span>London Office: <a href="tel:+442033278454">+44 (0) 203 327 8454</a></span>
+        <span>|</span>
+        <canvas class="email-img" data-u="info" data-d="transcargo-services.co.uk" data-color="#ffffff" data-size="13" aria-label="Corporate email image"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Original Logo.JPG -->
+  <header>
+    <div class="header-inner">
+      <a href="#who-we-are" class="brand" onclick="switchTab('who-we-are'); return false;" aria-label="Transcargo Services Limited Home">
+        <img src="Logo.JPG" alt="Transcargo services" />
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="who-we-are" onclick="switchTab('who-we-are')">Who We Are</button>
+        <button class="nav-btn" data-tab="what-we-do" onclick="switchTab('what-we-do')">What We Do &amp; Terminal</button>
+        <button class="nav-btn" data-tab="contacts" onclick="switchTab('contacts')">Contacts</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h2>Two Decades of Energy Logistics Expertise &amp; EU Border Transhipment</h2>
+        <p>
+          Connecting international corporate partners directly with our group-owned transhipment terminal in Western Ukraine for liquefied petroleum gas (LPG), petrochemicals, and agricultural commodities (grain, corn, and vegetable oils).
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">Group Operational Focus</div>
+        <div class="hero-stat-row">
+          <span class="hero-stat-label">Group Terminal</span>
+          <span class="hero-stat-val">PKCM Mukachevo (Western UA)</span>
+        </div>
+        <div class="hero-stat-row">
+          <span class="hero-stat-label">Core Commodities</span>
+          <span class="hero-stat-val">LPG, Petrochemicals &amp; Agri Products</span>
+        </div>
+        <div class="hero-stat-row">
+          <span class="hero-stat-label">EU Border Access</span>
+          <span class="hero-stat-val">HU Border (1435 mm) &amp; SK / PL / RO Proximity</span>
+        </div>
+        <div class="hero-stat-row">
+          <span class="hero-stat-label">Client Profile</span>
+          <span class="hero-stat-val">Corporate Partners Only (B2B)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- TAB 1: WHO WE ARE -->
+    <section id="who-we-are" class="tab-panel active">
+      <div class="section-header">
+        <div class="section-kicker">Company &amp; Group Profile</div>
+        <h3>Who We Are</h3>
+      </div>
+
+      <div class="card prose">
+        <p>
+          <strong>Transcargo Services Limited</strong> brings over two decades of industry expertise in energy and industrial logistics across Eastern Europe. Historically specialising in large-scale cross-border rail flows of petroleum products and petrochemicals in partnership with leading international energy corporations, our company has built a reputation for reliability, market insight, and deep operational knowledge of the region.
+        </p>
+        <p>
+          Following the disruption and closure of traditional eastern transit corridors due to the war in Ukraine, we adapted our business model to reflect current geopolitical and logistical realities. Today, rather than operating conventional transit forwarding, we act as the UK corporate arm of our group, connecting international partners directly with our group-owned transhipment infrastructure on Ukraine's western border with the European Union.
+        </p>
+        <p>
+          Through our affiliated terminal facility in Mukachevo (<strong>FE «Petro Karbo Chem – Mukachevo» / PKCM</strong>), operating under common group ownership, we offer corporate clients direct, streamlined access to modern transhipment and storage capacities for <strong>liquefied petroleum gas (LPG), petrochemical products, and agricultural commodities</strong>—including grain, corn, and vegetable oils—establishing reliable supply routes into Hungary, Slovakia, Poland, Romania, and wider European markets.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <h4>Unified Corporate Group</h4>
+          <p>Transcargo Services Limited (UK) and PKCM Mukachevo (Ukraine) operate under common ownership, ensuring direct accountability without intermediaries.</p>
+        </div>
+        <div class="pillar">
+          <h4>Multi-Corridor EU Gateway</h4>
+          <p>Direct broad-to-narrow gauge (1435 mm) rail link to Hungary, within immediate proximity of the Slovak, Polish, and Romanian borders.</p>
+        </div>
+        <div class="pillar">
+          <h4>Energy &amp; Agri Versatility</h4>
+          <p>Dedicated infrastructure for LPG and petrochemical handling alongside bulk storage and reloading of grain, corn, and vegetable oils.</p>
+        </div>
+      </div>
+
+      <!-- Fraud Warning -->
+      <div class="fraud-alert" role="alert">
+        <div class="fraud-alert-header">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Warning! Beware of Corporate Identity Fraud</span>
+        </div>
+        <p>
+          An entity posing as <strong>Transcargo Services Limited</strong> has been deceiving the public with advertisements for consumer products. We at the real Transcargo Services Limited want the public to know that we do not deal in consumer goods but only in industrial products. We also do not sell to the general public but work with our corporate partners only. We sincerely regret any confusion these imposters have created and we share your outrage.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 2: WHAT WE DO & PKCM TERMINAL -->
+    <section id="what-we-do" class="tab-panel">
+      <div class="section-header">
+        <div class="section-kicker">Group Capabilities &amp; Infrastructure</div>
+        <h3>What We Do</h3>
+      </div>
+
+      <div class="ops-grid">
+        <!-- Left Column: Services & Terminal Contacts -->
+        <div class="card" style="margin-bottom: 0;">
+          <p style="font-size: 1.02rem; color: var(--ink-900); font-weight: 500;">
+            We tailor individual packages for each corporate client to meet their specific operational needs. Our services include:
+          </p>
+
+          <ul class="service-list">
+            <li>
+              <strong>Providing direct corporate access to our group-owned PKCM facilities</strong> in Mukachevo — a modern transhipment terminal equipped for the handling, storage, and reloading of <strong>liquefied petroleum gas (LPG) and petrochemical products</strong> into EU narrow-gauge (1435 mm) rail tank cars, as well as the transhipment of <strong>agricultural commodities</strong> (including grain, corn, and vegetable oils) for export to Europe.
+            </li>
+            <li>
+              <strong>Conducting in-depth market research</strong> to provide valuable insights and cross-border logistics strategies.
+            </li>
+            <li>
+              <strong>Negotiating discounts</strong> to ensure cost-effective solutions across rail and terminal operations.
+            </li>
+            <li>
+              <strong>Creating commercially viable packages</strong> that align with our clients' supply-chain goals.
+            </li>
+          </ul>
+
+          <!-- Group Terminal Details -->
+          <div class="terminal-box">
+            <h5>Group-Owned Terminal &mdash; PKCM Mukachevo</h5>
+            <div class="terminal-meta">
+              <div>
+                <strong>ІП «Петро Карбо Хем-Мукачево»</strong><br/>
+                FE «Petro Karbo Chem – Mukachevo»
+              </div>
+              <div>
+                Tel: <a href="tel:+380313138032">+38 031 31 3 80 32</a><br/>
+                E-mail: <canvas class="email-img" data-u="office" data-d="pccm.com.ua" data-color="#0066b3" data-size="14" data-bold="true" aria-label="Terminal email image"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Clean Brand-Colored Vector Map of Ukraine -->
+        <div class="map-card">
+          <div class="map-card-header">
+            <h4>Active Group Hub</h4>
+            <span class="status-pill">Operational</span>
+          </div>
+
+          <svg viewBox="0 0 460 310" width="100%" style="display: block; background: #f4f8fc; border-radius: 6px; border: 1px solid rgba(0,102,179,0.2);" role="img" aria-label="Map of Ukraine showing group-owned PKCM Mukachevo transhipment terminal on the Hungarian border and proximity to Slovakia, Poland, and Romania">
+            <!-- Subtle Coordinate Grid -->
+            <g stroke="rgba(0,102,179,0.08)" stroke-width="1">
+              <line x1="0" y1="62" x2="460" y2="62"/>
+              <line x1="0" y1="124" x2="460" y2="124"/>
+              <line x1="0" y1="186" x2="460" y2="186"/>
+              <line x1="0" y1="248" x2="460" y2="248"/>
+              <line x1="92" y1="0" x2="92" y2="310"/>
+              <line x1="184" y1="0" x2="184" y2="310"/>
+              <line x1="276" y1="0" x2="276" y2="310"/>
+              <line x1="368" y1="0" x2="368" y2="310"/>
+            </g>
+
+            <!-- Neighboring EU Countries Context Labels -->
+            <text x="14" y="102" fill="#5a6b7c" font-size="8.5" font-weight="700" letter-spacing="0.8">POLAND (EU)</text>
+            <text x="12" y="136" fill="#5a6b7c" font-size="8.5" font-weight="700" letter-spacing="0.8">SLOVAKIA (EU)</text>
+
+            <text x="10" y="168" fill="#0066b3" font-size="9.5" font-weight="800" letter-spacing="0.8">HUNGARY (EU)</text>
+            <text x="12" y="180" fill="#5a6b7c" font-size="8.5" font-weight="600">1435 mm Rail</text>
+
+            <text x="14" y="216" fill="#5a6b7c" font-size="8.5" font-weight="700" letter-spacing="0.8">ROMANIA (EU)</text>
+
+            <!-- Silhouette of Ukraine in Brand Blue Tint -->
+            <path d="M88,68 L128,62 L166,72 L205,54 L245,42 L286,56 L332,68 L376,94 L412,126 L422,158 L392,188 L350,198 L316,222 L284,230 L294,254 L268,266 L248,246 L256,224 L214,228 L186,252 L168,242 L176,208 L142,192 L106,184 L82,198 L54,192 L50,174 L68,154 L66,118 Z"
+                  fill="rgba(0, 102, 179, 0.14)" stroke="#0066b3" stroke-width="2" stroke-linejoin="round"/>
+
+            <!-- Highlighted Western Border Segment (Hungary / EU) -->
+            <path d="M54,192 L50,174 L68,154" fill="none" stroke="#e05a1b" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Cross-Border Rail Link Arrow into Hungary -->
+            <line x1="68" y1="186" x2="34" y2="186" stroke="#e05a1b" stroke-width="2.2" stroke-dasharray="3 2"/>
+            <polygon points="29,186 37,181.5 37,190.5" fill="#e05a1b"/>
+
+            <!-- Country Label -->
+            <text x="235" y="138" fill="rgba(0, 102, 179, 0.25)" font-size="16" font-weight="800" letter-spacing="4" text-anchor="middle">UKRAINE</text>
+
+            <!-- Pulse & Pin at Mukachevo (Zakarpattia, HU Border) -->
+            <circle cx="68" cy="186" r="7" fill="#e05a1b" class="pulse-circle"/>
+            <circle cx="68" cy="186" r="6" fill="#e05a1b" stroke="#ffffff" stroke-width="2"/>
+
+            <!-- Callout Box for PKCM Mukachevo -->
+            <line x1="68" y1="186" x2="96" y2="232" stroke="#e05a1b" stroke-width="1.6"/>
+            <rect x="86" y="232" width="198" height="44" rx="5" fill="#ffffff" stroke="#e05a1b" stroke-width="1.5"/>
+            <text x="95" y="249" fill="#e05a1b" font-size="10.5" font-weight="800">PKCM MUKACHEVO</text>
+            <text x="95" y="264" fill="#132238" font-size="9" font-weight="600">LPG, Petrochemicals &amp; Agri Hub</text>
+          </svg>
+
+          <p class="map-caption">
+            <strong>Strategic Gateway:</strong> With traditional eastern transit routes closed, group operations are anchored at our active terminal in Mukachevo on the Hungarian border, offering direct 1435 mm rail access into the EU.
+          </p>
+          <div class="eu-corridors-note">
+            <strong>Regional EU Proximity:</strong> Located in the Zakarpattia cross-border triangle, the facility also provides short-haul transit access to neighbouring border crossings with <strong>Slovakia, Poland, and Romania</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Authentic Photo Gallery -->
+      <div class="card">
+        <div class="gallery-header">
+          <div>
+            <h4 style="font-size: 1.35rem; color: var(--brand-blue);">PKCM Terminal Facilities</h4>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter terminal photos">
+            <button class="filter-btn active" onclick="filterGallery('all', this)">All Facilities (7)</button>
+            <button class="filter-btn" onclick="filterGallery('lpg', this)">LPG &amp; Petrochemicals (5)</button>
+            <button class="filter-btn" onclick="filterGallery('agri', this)">Agri Commodities (2)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="photo-card" data-category="lpg" onclick="openLightbox('lpg-storage-tanks.jpg', 'LPG &amp; Petrochemical Storage Tank Farm — PKCM Mukachevo')">
+            <div class="photo-thumb-wrap">
+              <span class="photo-tag">LPG &amp; Petrochemicals</span>
+              <img src="lpg-storage-tanks.jpg" alt="LPG and petrochemical storage tanks at PKCM terminal" loading="lazy"/>
+            </div>
+            <figcaption class="photo-caption">Pressurised Storage Tank Farm &amp; Safety Infrastructure</figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="lpg" onclick="openLightbox('lpg-pipelines.jpg', 'High-Capacity Pipeline Manifold &amp; Vessel Bay')">
+            <div class="photo-thumb-wrap">
+              <span class="photo-tag">LPG &amp; Petrochemicals</span>
+              <img src="lpg-pipelines.jpg" alt="Pipeline manifold and numbered storage vessels" loading="lazy"/>
+            </div>
+            <figcaption class="photo-caption">Pipeline Manifold &amp; Numbered Storage Vessels</figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="lpg" onclick="openLightbox('lpg-rail-loading.jpg', 'Rail Tank Cars &amp; Shunting Locomotive at Loading Rack')">
+            <div class="photo-thumb-wrap">
+              <span class="photo-tag">Rail Transhipment</span>
+              <img src="lpg-rail-loading.jpg" alt="Shunting locomotive and rail tank cars on terminal tracks" loading="lazy"/>
+            </div>
+            <figcaption class="photo-caption">Rail Tank Cars &amp; Shunting Locomotive on Terminal Tracks</figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="lpg" onclick="openLightbox('lpg-nitrogen-unit.jpg', 'Inert Gas (Nitrogen) Purging Vessel &amp; Rail Overpass')">
+            <div class="photo-thumb-wrap">
+              <span class="photo-tag">LPG &amp; Petrochemicals</span>
+              <img src="lpg-nitrogen-unit.jpg" alt="Nitrogen vessel and rail loading gantry at PKCM terminal" loading="lazy"/>
+            </div>
+            <figcaption class="photo-caption">Inert Gas (Nitrogen) Purging Vessel &amp; Rail Loading Gantry</figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="lpg" onclick="openLightbox('lpg-pump-station.jpg', 'Pumping, Filtration &amp; Metering Unit')">
+            <div class="photo-thumb-wrap">
+              <span class="photo-tag">LPG &amp; Petrochemicals</span>
+              <img src="lpg-pump-station.jpg" alt="Industrial filtration and pumping columns" loading="lazy"/>
+            </div>
+            <figcaption class="photo-caption">Industrial Filtration, Pumping &amp; Metering Columns</figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="agri" onclick="openLightbox('grain-silos-overview.jpg', 'Agricultural Storage Silos (Grain, Corn &amp; Vegetable Oils) &amp; Rail Access')">
+            <div class="photo-thumb-wrap">
+              <span class="photo-tag orange">Agri Commodities</span>
+              <img src="grain-silos-overview.jpg" alt="Storage silos for agricultural commodities alongside railway tracks" loading="lazy"/>
+            </div>
+            <figcaption class="photo-caption">Agricultural Storage Silos (Grain, Corn &amp; Oils) &amp; Direct Rail Access</figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="agri" onclick="openLightbox('grain-rail-bay.jpg', 'Covered Rail Wagon Loading Bay &amp; Agri Complex')">
+            <div class="photo-thumb-wrap">
+              <span class="photo-tag orange">Agri Commodities</span>
+              <img src="grain-rail-bay.jpg" alt="Covered railway loading bay next to storage silos" loading="lazy"/>
+            </div>
+            <figcaption class="photo-caption">Covered Rail Wagon Loading Bay &amp; Agri Complex</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONTACTS (UK OFFICE ONLY) -->
+    <section id="contacts" class="tab-panel">
+      <div class="section-header">
+        <div class="section-kicker">Corporate Details</div>
+        <h3>Contact Information</h3>
+      </div>
+
+      <div class="contacts-single">
+        <div class="card" style="margin-bottom: 0;">
+          <h4 style="color: var(--brand-blue); font-size: 1.2rem; margin-bottom: 0.75rem;">Transcargo Services Limited (UK Corporate Office)</h4>
+
+          <div class="contact-row">
+            <div class="contact-label">Registered Office Address</div>
+            <div class="contact-value">
+              Office 4.02, 22 Tudor Street<br/>
+              London EC4Y 0AY, United Kingdom
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-label">Telephone</div>
+            <div class="contact-value">
+              <a href="tel:+442033278454">+44 (0) 203 327 8454</a>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-label">Corporate Email</div>
+            <div class="contact-value">
+              <canvas class="email-img" data-u="info" data-d="transcargo-services.co.uk" data-color="#0066b3" data-size="16" data-bold="true" aria-label="Corporate email image"></canvas>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-label">UK Company Registration</div>
+            <div class="contact-value">
+              Registration No. 4983353
+            </div>
+          </div>
+
+          <div class="notice-box">
+            <strong>Important Notice:</strong> This website is intended solely as a business card. It is not designed for interactive use and provides only our contact information. To receive personalised advice, please reach out to us as directed above.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox for Enlarging Photos -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" aria-label="Close image preview" onclick="closeLightbox(event)">&times;</button>
+      <img id="lightbox-img" src="" alt=""/>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        &copy; <span id="year"></span> Transcargo Services Limited. All rights reserved. Registered in England &amp; Wales (No. 4983353).
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <span>Office 4.02, 22 Tudor Street, London EC4Y 0AY, UK &bull;</span>
+        <canvas class="email-img" data-u="info" data-d="transcargo-services.co.uk" data-color="#ffffff" data-size="13" aria-label="Footer corporate email image"></canvas>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current copyright year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Render email addresses strictly as rasterized canvas images (anti-spam protection)
+    function renderEmailImages() {
+      const canvases = document.querySelectorAll('canvas.email-img');
+      const dpr = window.devicePixelRatio || 1;
+
+      canvases.forEach(canvas => {
+        const user = canvas.dataset.u || '';
+        const domain = canvas.dataset.d || '';
+        const address = user + String.fromCharCode(64) + domain;
+        const fontSize = parseInt(canvas.dataset.size || '14', 10);
+        const color = canvas.dataset.color || '#0066b3';
+        const isBold = canvas.dataset.bold === 'true';
+        const fontSpec = `${isBold ? '600 ' : ''}${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif`;
+
+        const ctx = canvas.getContext('2d');
+        ctx.font = fontSpec;
+        const metrics = ctx.measureText(address);
+        const width = Math.ceil(metrics.width) + 4;
+        const height = Math.ceil(fontSize * 1.45);
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+
+        ctx.scale(dpr, dpr);
+        ctx.font = fontSpec;
+        ctx.fillStyle = color;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(address, 2, height / 2);
+      });
+    }
+
+    renderEmailImages();
+
+    // Switch between the 3 sections
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetPanel = document.getElementById(tabId);
+      const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      if (targetPanel) targetPanel.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Filter photos by category (All / LPG & Petrochemicals / Agri Commodities)
+    function filterGallery(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      document.querySelectorAll('.photo-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Lightbox modal
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').innerHTML = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
